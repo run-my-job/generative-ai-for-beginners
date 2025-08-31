@@ -1,4 +1,4 @@
-name:  Welcome to the Microsoft Generative AI
+name: Welcome to the Microsoft Generative AI
 on:
   # Trigger the workflow on new issue
   issues:
@@ -8,7 +8,7 @@ permissions:
   issues: write
 jobs:
   asses-issue:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Add Label and thanks comment to Issue
         uses: actions/github-script@v6
@@ -30,5 +30,5 @@ jobs:
       - name: Auto-assign issue
         uses: pozil/auto-assign-issue@v2
         with:
-          repo-token:  ${{ secrets.GITHUB_TOKEN }}
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
           assignees: koreyspace

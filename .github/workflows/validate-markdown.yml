@@ -3,7 +3,7 @@ name: Validate Markdown
 on:
   # Trigger the workflow on pull request
   pull_request_target:
-    branches: 
+    branches:
       - main
     paths:
       - '**.md'
@@ -16,7 +16,7 @@ permissions:
 jobs:
   check-broken-paths:
     name: Check Broken Relative Paths
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
     if: ${{ always() }}
     needs: check-broken-paths
     name: Check Paths Have Tracking
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
     if: ${{ always() }}
     needs: check-paths-tracking
     name: Check URLs Have Tracking
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -70,7 +70,7 @@ jobs:
     if: ${{ always() }}
     needs: check-urls-tracking
     name: Check URLs Don't Have Locale
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
@@ -87,7 +87,7 @@ jobs:
   check-broken-urls:
     if: ${{ always() }}
     name: Check Broken URLs
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
